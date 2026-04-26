@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widiane Suite & Spa - Administration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C96A;
+            --gold-pale: #F5EDD6;
+            --dark: #1C1A17;
+            --dark-mid: #2E2B26;
+            --cream: #FAF7F2;
+            --cream-mid: #F0EBE0;
+            --text: #3A3530;
+            --text-soft: #7A7065;
+            --border: #DDD5C4;
+            --white: #FFFFFF;
+            --success: #4A8C6F;
+            --danger: #C0392B;
+            --warning: #C9A84C;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            font-weight: 300;
+        }
+
+        /* ── BACKGROUND PATTERN ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── TYPOGRAPHY ── */
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; letter-spacing: 0.03em; }
+        h2 { 
+            font-size: 1.4rem; 
+            color: var(--dark); 
+            margin-bottom: 22px; 
+            padding-bottom: 12px; 
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: var(--dark);
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 68px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .logo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .logo-sub {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .header-right { display: flex; gap: 10px; align-items: center; }
+
+        /* ── BUTTONS ── */
+        .btn {
+            padding: 9px 22px;
+            border: 1px solid var(--border);
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            border-radius: 2px;
+            color: var(--text);
+        }
+        .btn:hover {
+            background: var(--dark);
+            color: var(--gold);
+            border-color: var(--dark);
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: var(--dark);
+            color: var(--gold-light);
+            border-color: var(--dark);
+        }
+        .btn-small {
+            padding: 7px 16px;
+            font-size: 0.75rem;
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        .btn-success:hover {
+            background: #3a7059;
+            border-color: #3a7059;
+        }
+
+        /* Header buttons specific */
+        header .btn {
+            border-color: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.72rem;
+        }
+        header .btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background: var(--white);
+            padding: 30px 35px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 8px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.03);
+            position: relative;
+            z-index: 1;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            border-radius: 3px 0 0 3px;
+        }
+
+        /* ── FORMS ── */
+        .form-group { margin-bottom: 16px; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            background: var(--cream);
+            color: var(--text);
+            transition: all 0.2s ease;
+            appearance: none;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C9A84C' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        /* ── TABS (main nav) ── */
+        .tabs {
+            display: flex;
+            gap: 0;
+            padding: 0 40px;
+            background: var(--dark-mid);
+            border-bottom: 1px solid rgba(201,168,76,0.2);
+        }
+        .tab {
+            padding: 14px 28px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-weight: 500;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            border-radius: 0;
+        }
+        .tab:hover {
+            color: rgba(255,255,255,0.8);
+        }
+        .tab.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Sub-tabs (inside saisie) */
+        #saisie > .tabs {
+            padding: 0;
+            background: var(--cream-mid);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+        #saisie > .tabs .tab {
+            color: var(--text-soft);
+            padding: 10px 22px;
+            font-size: 0.75rem;
+        }
+        #saisie > .tabs .tab.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-bottom-color: transparent;
+        }
+
+        /* ── CONTENT ── */
+        .content { padding: 30px 40px; position: relative; z-index: 1; }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* ── STATS ── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-box {
+            background: var(--dark);
+            padding: 24px 20px;
+            border-radius: 3px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+        }
+        .stat-box .label {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 8px;
+        }
+        .stat-box .value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        /* ── TABLES ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.88rem;
+        }
+        th {
+            padding: 11px 14px;
+            text-align: left;
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            font-family: 'Jost', sans-serif;
+        }
+        th:first-child { border-radius: 2px 0 0 0; }
+        th:last-child { border-radius: 0 2px 0 0; }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--cream-mid);
+            color: var(--text);
+        }
+        tr:hover td { background: var(--cream); }
+        tr:last-child td { border-bottom: none; }
+
+        /* ── BADGES ── */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 1px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .badge-indiv { background: var(--gold-pale); color: var(--dark); border: 1px solid var(--gold); }
+        .badge-groupe { background: var(--dark); color: var(--gold); }
+        .badge-gratuit { background: rgba(74,140,111,0.1); color: var(--success); border: 1px solid var(--success); }
+        .badge-pay { background: rgba(192,57,43,0.08); color: var(--danger); border: 1px solid rgba(192,57,43,0.3); }
+        .badge-pending { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid var(--gold); }
+        .badge-validated { background: rgba(74,140,111,0.1); color: var(--success); border: 1px solid var(--success); }
+
+        /* ── FORM ROWS ── */
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+        /* ── TOTAL DISPLAY ── */
+        .total-display {
+            background: var(--dark);
+            padding: 20px 24px;
+            border-radius: 2px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        .total-display::before {
+            content: 'TOTAL';
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 6px;
+        }
+        .total-display span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        /* ── CHECKBOX ── */
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold);
+        }
+
+        /* ── LOGIN PAGE ── */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--dark);
+            position: relative;
+        }
+        .login-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse at 30% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 70%, rgba(201,168,76,0.05) 0%, transparent 50%);
+        }
+        .login-box {
+            background: var(--cream);
+            padding: 50px 44px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .login-header .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 12px 0;
+            color: var(--gold);
+        }
+        .login-header .divider::before,
+        .login-header .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.4;
+        }
+        .login-header h1 {
+            font-size: 1.6rem;
+            color: var(--dark);
+            letter-spacing: 0.05em;
+        }
+        .login-header .sub {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+        .login-box .btn { width: 100%; padding: 14px; font-size: 0.85rem; margin-top: 4px; }
+        .error { color: var(--danger); text-align: center; margin-top: 12px; font-size: 0.85rem; display: none; }
+
+        /* ── SETTINGS LINK ── */
+        .settings-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .settings-link:hover { color: var(--gold); }
+
+        /* ── USER LIST ── */
+        .user-list { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .user-list h3 { color: var(--text-soft); font-size: 0.7rem; text-align: center; margin-bottom: 14px; letter-spacing: 0.15em; text-transform: uppercase; font-family: 'Jost', sans-serif; }
+        .user-select { width: 100%; padding: 11px 14px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 2px; background: var(--cream); font-family: 'Jost', sans-serif; }
+
+        /* ── USER BADGE ── */
+        .user-badge {
+            background: transparent;
+            color: var(--gold);
+            padding: 5px 14px;
+            border: 1px solid rgba(201,168,76,0.4);
+            border-radius: 1px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ── FEEDBACK ITEMS ── */
+        .feedback-item {
+            background: var(--cream);
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            border-radius: 2px;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s;
+        }
+        .feedback-item:hover { border-color: var(--gold); }
+
+        /* ── LOGIN TOGGLE BUTTONS ── */
+        .login-toggle { display: flex; gap: 0; margin-top: 24px; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+        .login-toggle .btn {
+            flex: 1;
+            border: none;
+            border-radius: 0;
+            padding: 10px;
+            background: var(--cream-mid);
+            color: var(--text-soft);
+        }
+        .login-toggle .btn:hover { background: var(--dark); color: var(--gold); }
+
+        /* ── DARK MODE ── */
+        body.dark { background: #111; color: #ccc; }
+        body.dark .card { background: #1c1c1c; border-color: #2a2a2a; }
+        body.dark .card::before { background: linear-gradient(to bottom, var(--gold), transparent); }
+        body.dark input, body.dark select { background: #242424; border-color: #333; color: #ccc; }
+        body.dark h2 { color: var(--gold-light); border-color: #2a2a2a; }
+        body.dark label { color: #888; }
+        body.dark table { background: #1c1c1c; }
+        body.dark th { background: #111; }
+        body.dark td { border-color: #222; color: #bbb; }
+        body.dark tr:hover td { background: #222; }
+        body.dark .feedback-item { background: #1a1a1a; border-color: #2a2a2a; }
+        body.dark .content { background: transparent; }
+        body.dark .stat-box { background: #111; }
+
+        .hidden { display: none !important; }
+
+        /* ══════════════════════════════════════════
+           MOBILE CARDS — pour remplacer les tableaux
+           sur petit écran (dashboard caissière)
+        ══════════════════════════════════════════ */
+        .mobile-cards { display: none; }
+
+        .m-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .m-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 16px;
+            background: var(--dark);
+            gap: 8px;
+        }
+        .m-card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .m-card-total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .m-card-body {
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 16px;
+        }
+        .m-field { display: flex; flex-direction: column; gap: 2px; }
+        .m-field-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            font-weight: 500;
+        }
+        .m-field-value {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+        .m-field-value strong { font-weight: 600; color: var(--dark); }
+        .m-card-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--cream-mid);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--cream);
+        }
+        .m-card-footer .btn {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            min-height: 44px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            * { -webkit-tap-highlight-color: transparent; }
+
+            body { font-size: 15px; }
+
+            /* Header compact */
+            header {
+                padding: 10px 14px;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .logo-title { font-size: 0.95rem; }
+            .logo-sub { font-size: 0.58rem; }
+            .header-right { gap: 6px; }
+            header .btn { padding: 7px 11px; font-size: 0.68rem; }
+            .user-badge { font-size: 0.7rem; padding: 4px 10px; }
+
+            /* Tabs: full width, scrollable */
+            .tabs {
+                padding: 0;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .tabs::-webkit-scrollbar { display: none; }
+            .tab {
+                padding: 13px 18px;
+                font-size: 0.75rem;
+                flex-shrink: 0;
+                min-width: 80px;
+            }
+
+            /* Content */
+            .content { padding: 12px; }
+            .card {
+                padding: 18px 15px;
+                margin-bottom: 14px;
+            }
+            h2 { font-size: 1.15rem; margin-bottom: 16px; }
+
+            /* Forms */
+            .form-row { grid-template-columns: 1fr; gap: 10px; }
+            .form-group { margin-bottom: 12px; }
+            label { font-size: 0.72rem; }
+            input[type="text"],
+            input[type="password"],
+            input[type="number"],
+            input[type="date"],
+            select {
+                padding: 13px 14px;
+                font-size: 16px; /* prevents iOS zoom */
+                border-radius: 4px;
+            }
+
+            /* Buttons */
+            .btn { min-height: 44px; }
+            .btn-primary { font-size: 0.85rem; padding: 13px 20px; }
+
+            /* Stats: 2x2 grid */
+            .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .stat-box { padding: 16px 12px; }
+            .stat-box .value { font-size: 1.25rem; }
+            .stat-box .label { font-size: 0.6rem; }
+
+            /* Total display */
+            .total-display span { font-size: 1.5rem; }
+
+            /* Login */
+            .login-box {
+                padding: 28px 20px;
+                margin: 12px;
+                max-width: 100%;
+            }
+            .login-header h1 { font-size: 1.4rem; }
+            .login-box .btn { min-height: 50px; font-size: 0.9rem; }
+
+            /* Hide desktop tables on mobile, show mobile cards */
+            .desktop-table { display: none !important; }
+            .mobile-cards { display: block; }
+
+            /* Feedback items stack */
+            .feedback-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            /* Sub-tabs inside saisie */
+            #saisie > .tabs .tab { padding: 12px 20px; font-size: 0.78rem; }
+        }
+
+        @media (max-width: 400px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .m-card-body { grid-template-columns: 1fr; }
+            header { flex-direction: column; align-items: flex-start; }
+            .header-right { width: 100%; justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body class="with-bg">
+    <!-- PAGE DE CONNEXION -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="sub">Widiane Suite &amp; Spa</div>
+                <div class="divider">✦</div>
+                <h1>Passation de Caisse</h1>
+            </div>
+            
+            <!-- Connexion Admin -->
+            <div id="adminLogin">
+                <div class="form-group">
+                    <label>Administrateur</label>
+                    <input type="password" id="adminPassword" placeholder="Mot de passe">
+                </div>
+                <button class="btn btn-primary" onclick="loginAdmin()">Connexion Admin</button>
+                <p class="error" id="adminError">Mot de passe incorrect</p>
+            </div>
+            
+            <!-- Connexion Caissiere -->
+            <div id="cashierLogin" class="hidden">
+                <div class="form-group">
+                    <label>Caissière</label>
+                    <select id="cashierSelect" class="user-select">
+                        <option value="">Choisir...</option>
+                        <option value="BILAL">BILAL</option>
+                        <option value="OUMAIMA">OUMAIMA</option>
+                        <option value="SOUMIA">SOUMIA</option>
+                        <option value="FATIMEHRA">FATIMEHRA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="cashierPassword" placeholder="Mot de passe">
+                </div>
+                <button class="btn btn-primary" onclick="loginCashier()">Connexion Caissière</button>
+                <p class="error" id="cashierError">Identifiant ou mot de passe incorrect</p>
+            </div>
+            
+            <!-- Toggle login type -->
+            <div class="login-toggle">
+                <button class="btn btn-small" onclick="showLogin('admin')">Admin</button>
+                <button class="btn btn-small" onclick="showLogin('cashier')">Caissière</button>
+            </div>
+            
+            <a href="#" class="settings-link" onclick="showPasswordSettings()">⚙ Gérer les mots de passe</a>
+        </div>
+        
+        <!-- Settings -->
+        <div class="login-box hidden" id="passwordSettings" style="margin-top: 20px;">
+            <div class="login-header">
+                <h1>Mots de Passe</h1>
+            </div>
+            <div class="form-group">
+                <label>Utilisateur</label>
+                <select id="settingsUser" class="user-select">
+                    <option value="BILAL">BILAL</option>
+                    <option value="OUMAIMA">OUMAIMA</option>
+                    <option value="SOUMIA">SOUMIA</option>
+                    <option value="FATIMEHRA">FATIMEHRA</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Mot de passe actuel</label>
+                <input type="password" id="currentPassword" placeholder="Mot de passe actuel">
+            </div>
+            <div class="form-group">
+                <label>Nouveau mot de passe</label>
+                <input type="password" id="newPassword" placeholder="Nouveau mot de passe">
+            </div>
+            <div class="form-group">
+                <label>Confirmer nouveau mot de passe</label>
+                <input type="password" id="confirmPassword" placeholder="Confirmer">
+            </div>
+            <button class="btn btn-primary" onclick="updatePassword()">Mettre à jour</button>
+            <p class="error" id="settingsMsg" style="color: #22c55e;">Mot de passe mis à jour!</p>
+            <a href="#" class="settings-link" onclick="showLogin('admin')">← Retour</a>
+        </div>
+    </div>
+    
+    <!-- MAIN APP -->
+    <div id="mainApp" class="hidden">
+        <header>
+            <div class="logo">
+                <div class="logo-title">Passation de Caisse</div>
+                <div class="logo-sub">Widiane Suite &amp; Spa</div>
+            </div>
+            <div class="header-right">
+                <span class="user-badge" id="userDisplay"></span>
+                <button class="btn btn-small" onclick="toggleDarkMode()">◑ Sombre</button>
+                <button class="btn btn-small" onclick="logout()">Déconnexion</button>
+            </div>
+        </header>
+        
+        <!-- Tabs for Admin -->
+        <div class="tabs" id="adminTabs">
+            <button class="tab active" onclick="showSection('saisie')">Saisie Repas</button>
+            <button class="tab" onclick="showSection('historique')">Historique</button>
+            <button class="tab" onclick="showSection('validations')">Validations</button>
+        </div>
+        
+        <!-- Tabs for Cashier -->
+        <div class="tabs hidden" id="cashierTabs">
+            <button class="tab active" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="tab" onclick="showSection('validations')">Validations</button>
+        </div>
+        
+        <!-- CONTENT SECTIONS -->
+        <div class="content">
+            <!-- SAISIE (ADMIN ONLY) -->
+            <div id="saisie" class="section active">
+                <div class="tabs">
+                    <button class="tab active" onclick="showSaisieType('individuel')">Individuel</button>
+                    <button class="tab" onclick="showSaisieType('groupe')">Groupe</button>
+                </div>
+                
+                <!-- Individuel -->
+                <div id="saisieIndividuel" class="section active">
+                    <div class="card">
+                        <h2>Saisie Individuel</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="indDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Numéro Chambre</label>
+                                <input type="text" id="indRoom" placeholder="Ex: 101">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Point de Vente</label>
+                                <select id="indPoint">
+                                    <option value="">Choisir...</option>
+                                    <option value="La Veranda">La Veranda</option>
+                                    <option value="Bistro du Lac">Bistro du Lac</option>
+                                    <option value="Safran">Safran</option>
+                                    <option value="Azawan">Azawan</option>
+                                    <option value="Mayda">Mayda</option>
+                                    <option value="Gorge">Le Gorge</option>
+                                    <option value="Salle Semainaire">Salle Semainaire</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Repas</label>
+                                <select id="indMeal">
+                                    <option value="">Choisir...</option>
+                                    <option value="Petit-dejeuner">Petit-déjeuner</option>
+                                    <option value="Dejeuner">Déjeuner</option>
+                                    <option value="Diner">Dîner</option>
+                                    <option value="Pause cafe">Pause café</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Catégorie Food</label>
+                                <select id="indFoodCat">
+                                    <option value="">Choisir...</option>
+                                    <option value="Demi Pension">Demi Pension</option>
+                                    <option value="Pension Complete">Pension Complète</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Prix Repas (DH)</label>
+                                <input type="number" id="indPrice" placeholder="Prix repas" oninput="calcIndTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Package Boisson</label>
+                                <select id="indBeveragePackage" onchange="toggleIndBeverage()">
+                                    <option value="">Choisir...</option>
+                                    <option value="Soft">Soft</option>
+                                    <option value="Alcool">Alcool</option>
+                                    <option value="Soft + Alcool">Soft + Alcool</option>
+                                    <option value="Sunset">Sunset</option>
+                                    <option value="Remise 25%">Remise 25%</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="indBeveragePriceGroup">
+                                <label>Prix Boisson (DH)</label>
+                                <input type="number" id="indBeveragePrice" placeholder="Prix boisson" oninput="calcIndTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Personnes</label>
+                                <input type="number" id="indPeople" value="1" oninput="calcIndTotal()">
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: center; padding-top: 28px;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="indGratuit" onchange="calcIndTotal()">
+                                    Gratuit
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Commentaire (pour Gratuit)</label>
+                            <input type="text" id="indComment" placeholder="Ex: Client VIP, Offerte maison, etc.">
+                        </div>
+                        <div class="total-display">
+                            <span><span id="indTotal">0</span> DH</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveIndividuel()">Enregistrer</button>
+                    </div>
+                </div>
+                
+                <!-- Groupe -->
+                <div id="saisieGroupe" class="section">
+                    <div class="card">
+                        <h2>Saisie Groupe</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="grpDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Nom du Groupe</label>
+                                <input type="text" id="grpName" placeholder="Nom du groupe">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Point de Vente</label>
+                                <select id="grpPoint">
+                                    <option value="">Choisir...</option>
+                                    <option value="La Veranda">La Veranda</option>
+                                    <option value="Bistro du Lac">Bistro du Lac</option>
+                                    <option value="Safran">Safran</option>
+                                    <option value="Azawan">Azawan</option>
+                                    <option value="Mayda">Mayda</option>
+                                    <option value="Gorge">Le Gorge</option>
+                                    <option value="Salle Semainaire">Salle Semainaire</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Repas</label>
+                                <select id="grpMeal">
+                                    <option value="">Choisir...</option>
+                                    <option value="Petit-dejeuner">Petit-déjeuner</option>
+                                    <option value="Dejeuner">Déjeuner</option>
+                                    <option value="Diner">Dîner</option>
+                                    <option value="Pause cafe">Pause café</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Catégorie Food</label>
+                                <select id="grpFoodCat">
+                                    <option value="">Choisir...</option>
+                                    <option value="Demi Pension">Demi Pension</option>
+                                    <option value="Pension Complete">Pension Complète</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Prix par Personne (DH)</label>
+                                <input type="number" id="grpPrice" placeholder="Prix repas/pers" oninput="calcGrpTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Package Boisson</label>
+                                <select id="grpBeveragePackage" onchange="toggleGrpBeverage()">
+                                    <option value="">Choisir...</option>
+                                    <option value="Soft">Soft</option>
+                                    <option value="Alcool">Alcool</option>
+                                    <option value="Soft + Alcool">Soft + Alcool</option>
+                                    <option value="Sunset">Sunset</option>
+                                    <option value="Remise 25%">Remise 25%</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="grpBeveragePriceGroup">
+                                <label>Prix Boisson/Pers (DH)</label>
+                                <input type="number" id="grpBeveragePrice" placeholder="Prix boisson/pers" oninput="calcGrpTotal()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Personnes</label>
+                                <input type="number" id="grpPeople" oninput="calcGrpTotal()">
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: center; padding-top: 28px;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="grpGratuit" onchange="calcGrpTotal()">
+                                    Gratuit
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Guide Groupe (pour Gratuit DP)</label>
+                            <input type="text" id="grpGuide" placeholder="Nom du guide">
+                        </div>
+                        <div class="total-display">
+                            <span><span id="grpTotal">0</span> DH</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveGroupe()">Enregistrer</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Groupes Enregistrés</h2>
+                        <table id="grpTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Groupe</th>
+                                    <th>Nbre</th>
+                                    <th>Point</th>
+                                    <th>Repas</th>
+                                    <th>Gratuit</th>
+                                    <th>Guide</th>
+                                    <th>Cat Food</th>
+                                    <th>Boisson</th>
+                                    <th>Prix Repas</th>
+                                    <th>Prix Boisson</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HISTORIQUE (ADMIN ONLY) -->
+            <div id="historique" class="section">
+                <div class="card">
+                    <h2>Historique des Repas</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filtrer par date</label>
+                            <input type="date" id="histDate" onchange="loadHistorique()">
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="histType" onchange="loadHistorique()">
+                                <option value="">Tous</option>
+                                <option value="individuel">Individuel</option>
+                                <option value="groupe">Groupe</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-small" onclick="loadHistorique()">Actualiser</button>
+                    <table id="histTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Chambre/Groupe</th>
+                                <th>Point</th>
+                                <th>Repas</th>
+                                <th>Gratuit</th>
+                                <th>Guide/Commentaire</th>
+                                <th>Cat Food</th>
+                                <th>Boisson</th>
+                                <th>Prix Repas</th>
+                                <th>Prix Boisson</th>
+                                <th>Nbre</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- DASHBOARD (CASHIER) -->
+            <div id="dashboard" class="section">
+                <div class="card">
+                    <h2>Résumé du Jour</h2>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="label">Individuel</div>
+                            <div class="value" id="totalInd">0 DH</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Groupe</div>
+                            <div class="value" id="totalGrp">0 DH</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Total</div>
+                            <div class="value" id="totalGeneral">0 DH</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Repas</div>
+                            <div class="value" id="nbRepas">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2>Filtrer par Date</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="filterDate" onchange="loadDashboard()">
+                        </div>
+                    </div>
+                    <button class="btn btn-small" onclick="loadDashboard()">Actualiser</button>
+                </div>
+                
+                <div class="card">
+                    <h2>Individuels</h2>
+                    <table id="indTable" class="desktop-table">
+                        <thead>
+                            <tr>
+                                <th>Chambre</th>
+                                <th>Point</th>
+                                <th>Repas</th>
+                                <th>Gratuit</th>
+                                <th>Commentaire</th>
+                                <th>Boisson</th>
+                                <th>Prix Repas</th>
+                                <th>Prix Boisson</th>
+                                <th>Nbre</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="indMobileCards" class="mobile-cards"></div>
+                </div>
+                
+                <div class="card">
+                    <h2>Groupes</h2>
+                    <table id="grpTableDash" class="desktop-table">
+                        <thead>
+                            <tr>
+                                <th>Groupe</th>
+                                <th>Nbre</th>
+                                <th>Point</th>
+                                <th>Repas</th>
+                                <th>Gratuit</th>
+                                <th>Guide</th>
+                                <th>Cat Food</th>
+                                <th>Boisson</th>
+                                <th>Prix Repas</th>
+                                <th>Prix Boisson</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="grpMobileCards" class="mobile-cards"></div>
+                </div>
+            </div>
+            
+            <!-- VALIDATIONS (BOTH) -->
+            <div id="validations" class="section">
+                <div class="card">
+                    <h2>Validations Récentes</h2>
+                    <button class="btn btn-small" onclick="loadFeedback()">Actualiser</button>
+                    <div id="feedbackList" style="margin-top: 18px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Variables
+        let currentUser = '';
+        let userRole = ''; // 'admin' or 'cashier'
+        let darkMode = false;
+        const ADMIN_PASSWORD = '54321';
+        
+        // Initialisation
+        document.getElementById('indDate').valueAsDate = new Date();
+        document.getElementById('grpDate').valueAsDate = new Date();
+        document.getElementById('filterDate').valueAsDate = new Date();
+        
+        // Fonctions de connexion
+        function showLogin(type) {
+            if (type === 'admin') {
+                document.getElementById('adminLogin').classList.remove('hidden');
+                document.getElementById('cashierLogin').classList.add('hidden');
+                document.getElementById('passwordSettings').classList.add('hidden');
+            } else {
+                document.getElementById('adminLogin').classList.add('hidden');
+                document.getElementById('cashierLogin').classList.remove('hidden');
+                document.getElementById('passwordSettings').classList.add('hidden');
+            }
+        }
+        
+        function showPasswordSettings() {
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('cashierLogin').classList.add('hidden');
+            document.getElementById('passwordSettings').classList.remove('hidden');
+            document.getElementById('settingsMsg').style.display = 'none';
+        }
+        
+        function loginAdmin() {
+            const pwd = document.getElementById('adminPassword').value;
+            if (pwd === ADMIN_PASSWORD) {
+                userRole = 'admin';
+                currentUser = 'ADMIN';
+                showMainApp();
+            } else {
+                document.getElementById('adminError').style.display = 'block';
+            }
+        }
+        
+        function loginCashier() {
+            const user = document.getElementById('cashierSelect').value;
+            const pwd = document.getElementById('cashierPassword').value;
+            const users = getCashierUsers();
+            
+            if (user && users[user] === pwd) {
+                userRole = 'cashier';
+                currentUser = user;
+                showMainApp();
+            } else {
+                document.getElementById('cashierError').style.display = 'block';
+            }
+        }
+        
+        function getCashierUsers() {
+            return JSON.parse(localStorage.getItem('widiane_users') || '{"BILAL":"12345","OUMAIMA":"12345","SOUMIA":"12345","FATIMEHRA":"12345"}');
+        }
+        
+        function updatePassword() {
+            const user = document.getElementById('settingsUser').value;
+            const currentPwd = document.getElementById('currentPassword').value;
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('confirmPassword').value;
+            
+            if (!currentPwd) {
+                document.getElementById('settingsMsg').textContent = 'Veuillez entrer le mot de passe actuel';
+                document.getElementById('settingsMsg').style.color = '#ef4444';
+                document.getElementById('settingsMsg').style.display = 'block';
+                return;
+            }
+            
+            const users = getCashierUsers();
+            if (users[user] !== currentPwd) {
+                document.getElementById('settingsMsg').textContent = 'Mot de passe actuel incorrect';
+                document.getElementById('settingsMsg').style.color = '#ef4444';
+                document.getElementById('settingsMsg').style.display = 'block';
+                return;
+            }
+            
+            if (newPwd.length < 4) {
+                document.getElementById('settingsMsg').textContent = 'Mot de passe trop court';
+                document.getElementById('settingsMsg').style.color = '#ef4444';
+                document.getElementById('settingsMsg').style.display = 'block';
+                return;
+            }
+            if (newPwd !== confirmPwd) {
+                document.getElementById('settingsMsg').textContent = 'Les nouveaux mots de passe ne correspondent pas';
+                document.getElementById('settingsMsg').style.color = '#ef4444';
+                document.getElementById('settingsMsg').style.display = 'block';
+                return;
+            }
+            
+            users[user] = newPwd;
+            localStorage.setItem('widiane_users', JSON.stringify(users));
+            document.getElementById('settingsMsg').textContent = 'Mot de passe mis à jour!';
+            document.getElementById('settingsMsg').style.color = '#22c55e';
+            document.getElementById('settingsMsg').style.display = 'block';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+        
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('userDisplay').textContent = currentUser;
+            
+            if (userRole === 'admin') {
+                document.getElementById('adminTabs').classList.remove('hidden');
+                document.getElementById('cashierTabs').classList.add('hidden');
+            } else {
+                document.getElementById('adminTabs').classList.add('hidden');
+                document.getElementById('cashierTabs').classList.remove('hidden');
+                loadDashboard();
+            }
+        }
+        
+        function logout() {
+            currentUser = '';
+            userRole = '';
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('cashierPassword').value = '';
+            showLogin('admin');
+        }
+        
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark', darkMode);
+        }
+        
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update tab active states
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+            
+            if (sectionId === 'historique') loadHistorique();
+            if (sectionId === 'validations') loadFeedback();
+        }
+        
+        function showSaisieType(type) {
+            document.getElementById('saisieIndividuel').classList.remove('active');
+            document.getElementById('saisieGroupe').classList.remove('active');
+            document.getElementById('saisie' + type.charAt(0).toUpperCase() + type.slice(1)).classList.add('active');
+        }
+        
+        // Calculs
+        function toggleIndBeverage() {
+            const pkg = document.getElementById('indBeveragePackage').value;
+            document.getElementById('indBeveragePriceGroup').style.display = pkg ? 'block' : 'none';
+        }
+        
+        function toggleGrpBeverage() {
+            const pkg = document.getElementById('grpBeveragePackage').value;
+            document.getElementById('grpBeveragePriceGroup').style.display = pkg ? 'block' : 'none';
+        }
+        
+        function calcIndTotal() {
+            const gratuit = document.getElementById('indGratuit').checked;
+            const price = gratuit ? 0 : (parseFloat(document.getElementById('indPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('indBeveragePrice').value) || 0;
+            const people = parseFloat(document.getElementById('indPeople').value) || 1;
+            document.getElementById('indTotal').textContent = ((price + bevPrice) * people).toFixed(2);
+        }
+        
+        function calcGrpTotal() {
+            const gratuit = document.getElementById('grpGratuit').checked;
+            const price = gratuit ? 0 : (parseFloat(document.getElementById('grpPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('grpBeveragePrice').value) || 0;
+            const people = parseFloat(document.getElementById('grpPeople').value) || 0;
+            document.getElementById('grpTotal').textContent = ((price + bevPrice) * people).toFixed(2);
+        }
+        
+        // Sauvegarde
+        function saveIndividuel() {
+            const people = parseInt(document.getElementById('indPeople').value) || 1;
+            const gratuit = document.getElementById('indGratuit').checked;
+            const mealPrice = gratuit ? 0 : (parseFloat(document.getElementById('indPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('indBeveragePrice').value) || 0;
+            
+            const data = {
+                type: 'individuel',
+                date: document.getElementById('indDate').value,
+                room: document.getElementById('indRoom').value,
+                point: document.getElementById('indPoint').value,
+                meal: document.getElementById('indMeal').value,
+                foodCat: document.getElementById('indFoodCat').value,
+                gratuit: gratuit,
+                comment: document.getElementById('indComment').value,
+                beveragePackage: document.getElementById('indBeveragePackage').value,
+                beveragePrice: bevPrice,
+                people: people,
+                mealPrice: mealPrice,
+                total: ((mealPrice + bevPrice) * people).toFixed(2)
+            };
+            
+            if (!data.room || !data.point || (!data.mealPrice && !gratuit)) {
+                alert('Veuillez remplir les champs');
+                return;
+            }
+            
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            
+            if (window.editIndex !== undefined && window.editIndex !== null) {
+                sales[window.editIndex] = data;
+                window.editIndex = null;
+            } else {
+                sales.push(data);
+            }
+            
+            localStorage.setItem('widiane_sales', JSON.stringify(sales));
+            
+            alert('Enregistré! Total: ' + data.total + ' DH');
+            document.getElementById('indRoom').value = '';
+            document.getElementById('indComment').value = '';
+            document.getElementById('indPrice').value = '';
+            document.getElementById('indBeveragePrice').value = '';
+            document.getElementById('indTotal').textContent = '0';
+            loadHistorique();
+        }
+        
+        function saveGroupe() {
+            const people = parseInt(document.getElementById('grpPeople').value) || 0;
+            const gratuit = document.getElementById('grpGratuit').checked;
+            const mealPrice = gratuit ? 0 : (parseFloat(document.getElementById('grpPrice').value) || 0);
+            const bevPrice = parseFloat(document.getElementById('grpBeveragePrice').value) || 0;
+            const total = ((mealPrice + bevPrice) * people).toFixed(2);
+            
+            const data = {
+                type: 'groupe',
+                date: document.getElementById('grpDate').value,
+                room: document.getElementById('grpName').value,
+                point: document.getElementById('grpPoint').value,
+                meal: document.getElementById('grpMeal').value,
+                foodCat: document.getElementById('grpFoodCat').value,
+                gratuit: gratuit,
+                guide: document.getElementById('grpGuide').value,
+                beveragePackage: document.getElementById('grpBeveragePackage').value,
+                beveragePrice: bevPrice,
+                people: people,
+                mealPrice: mealPrice,
+                total: total
+            };
+            
+            if (!data.room || !data.point || !people || (!data.mealPrice && !gratuit)) {
+                alert('Veuillez remplir les champs');
+                return;
+            }
+            
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            
+            if (window.editIndex !== undefined && window.editIndex !== null) {
+                sales[window.editIndex] = data;
+                window.editIndex = null;
+            } else {
+                sales.push(data);
+            }
+            
+            localStorage.setItem('widiane_sales', JSON.stringify(sales));
+            
+            alert('Enregistré! Total: ' + total + ' DH');
+            document.getElementById('grpName').value = '';
+            document.getElementById('grpGuide').value = '';
+            document.getElementById('grpPeople').value = '';
+            document.getElementById('grpPrice').value = '';
+            document.getElementById('grpBeveragePrice').value = '';
+            document.getElementById('grpTotal').textContent = '0';
+            loadGroupes();
+            loadHistorique();
+        }
+        
+        function loadGroupes() {
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            const groupes = sales.filter(s => s.type === 'groupe');
+            const tbody = document.querySelector('#grpTable tbody');
+            tbody.innerHTML = groupes.map(g => `
+                <tr>
+                    <td>${g.date}</td>
+                    <td><span class="badge badge-groupe">${g.room}</span></td>
+                    <td>${g.people}</td>
+                    <td>${g.point}</td>
+                    <td>${g.meal}</td>
+                    <td><span class="badge ${g.gratuit ? 'badge-gratuit' : 'badge-pay'}">${g.gratuit ? 'Oui' : 'Non'}</span></td>
+                    <td>${g.guide || '-'}</td>
+                    <td>${g.foodCat}</td>
+                    <td>${g.beveragePackage || '-'}</td>
+                    <td>${g.mealPrice}</td>
+                    <td>${g.beveragePrice || 0}</td>
+                    <td><strong>${g.total}</strong></td>
+                </tr>
+            `).join('');
+        }
+        
+        // Dashboard
+        function loadDashboard() {
+            const dateFilter = document.getElementById('filterDate').value;
+            const allSales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            const sales = dateFilter ? allSales.filter(s => s.date === dateFilter) : allSales;
+            
+            const individues = sales.filter(s => s.type === 'individuel');
+            const groupes = sales.filter(s => s.type === 'groupe');
+            
+            const totalInd = individues.reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+            const totalGrp = groupes.reduce((sum, s) => sum + parseFloat(s.total || 0), 0);
+            
+            document.getElementById('totalInd').textContent = totalInd.toFixed(2) + ' DH';
+            document.getElementById('totalGrp').textContent = totalGrp.toFixed(2) + ' DH';
+            document.getElementById('totalGeneral').textContent = (totalInd + totalGrp).toFixed(2) + ' DH';
+            document.getElementById('nbRepas').textContent = individues.length + groupes.length;
+            
+            // Desktop: Individus table
+            const indTable = document.querySelector('#indTable tbody');
+            indTable.innerHTML = individues.map((s, idx) => {
+                const isVal = s.validated;
+                return `
+                <tr>
+                    <td><span class="badge badge-indiv">${s.room}</span></td>
+                    <td>${s.point}</td>
+                    <td>${s.meal}</td>
+                    <td><span class="badge ${s.gratuit ? 'badge-gratuit' : 'badge-pay'}">${s.gratuit ? 'Oui' : 'Non'}</span></td>
+                    <td>${s.comment || '-'}</td>
+                    <td>${s.beveragePackage || '-'}</td>
+                    <td>${s.mealPrice}</td>
+                    <td>${s.beveragePrice || 0}</td>
+                    <td>${s.people}</td>
+                    <td><strong>${s.total}</strong></td>
+                    <td><span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Validé' : 'En attente'}</span></td>
+                    <td>
+                        ${isVal ? '<span style="color: var(--success);">' + s.validatedBy + '</span>' : 
+                        '<button class="btn btn-small btn-success" onclick="validateSale(' + idx + ', \'individuel\')">Valider</button>'}
+                    </td>
+                </tr>`;
+            }).join('');
+
+            // Mobile: Individus cards
+            const indCards = document.getElementById('indMobileCards');
+            if (individues.length === 0) {
+                indCards.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;font-size:0.9rem;">Aucun individuel</p>';
+            } else {
+                indCards.innerHTML = individues.map((s, idx) => {
+                    const isVal = s.validated;
+                    const statusBadge = `<span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Validé' : 'En attente'}</span>`;
+                    const actionBtn = isVal 
+                        ? `<span style="color:var(--success);font-weight:600;">✓ ${s.validatedBy}</span>`
+                        : `<button class="btn btn-success" style="min-height:48px;padding:12px 20px;" onclick="validateSale(${idx}, 'individuel')">✓ Valider</button>`;
+                    return `<div class="m-card">
+                        <div class="m-card-header">
+                            <div><span class="badge badge-indiv" style="margin-bottom:3px;display:inline-block;">Ch. ${s.room}</span>
+                            <div class="m-card-title">${s.point}</div></div>
+                            <div class="m-card-total">${s.total} DH</div>
+                        </div>
+                        <div class="m-card-body">
+                            <div class="m-field"><span class="m-field-label">Repas</span><span class="m-field-value">${s.meal}</span></div>
+                            <div class="m-field"><span class="m-field-label">Personnes</span><span class="m-field-value"><strong>${s.people}</strong></span></div>
+                            <div class="m-field"><span class="m-field-label">Prix Repas</span><span class="m-field-value">${s.mealPrice} DH</span></div>
+                            <div class="m-field"><span class="m-field-label">Boisson</span><span class="m-field-value">${s.beveragePackage || '-'}</span></div>
+                            ${s.beveragePrice ? `<div class="m-field"><span class="m-field-label">Prix Boisson</span><span class="m-field-value">${s.beveragePrice} DH</span></div>` : ''}
+                            ${s.gratuit ? `<div class="m-field"><span class="m-field-label">Gratuit</span><span class="m-field-value"><span class="badge badge-gratuit">Oui</span></span></div>` : ''}
+                            ${s.comment ? `<div class="m-field" style="grid-column:1/-1"><span class="m-field-label">Commentaire</span><span class="m-field-value">${s.comment}</span></div>` : ''}
+                        </div>
+                        <div class="m-card-footer">${statusBadge}${actionBtn}</div>
+                    </div>`;
+                }).join('');
+            }
+            
+            // Desktop: Groupes table
+            const grpTable = document.querySelector('#grpTableDash tbody');
+            grpTable.innerHTML = groupes.map((g, idx) => {
+                const isVal = g.validated;
+                return `
+                <tr>
+                    <td><span class="badge badge-groupe">${g.room}</span></td>
+                    <td>${g.people}</td>
+                    <td>${g.point}</td>
+                    <td>${g.meal}</td>
+                    <td><span class="badge ${g.gratuit ? 'badge-gratuit' : 'badge-pay'}">${g.gratuit ? 'Oui' : 'Non'}</span></td>
+                    <td>${g.guide || '-'}</td>
+                    <td>${g.foodCat}</td>
+                    <td>${g.beveragePackage || '-'}</td>
+                    <td>${g.mealPrice}</td>
+                    <td>${g.beveragePrice || 0}</td>
+                    <td><strong>${g.total}</strong></td>
+                    <td><span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Validé' : 'En attente'}</span></td>
+                    <td>
+                        ${isVal ? '<span style="color: var(--success);">' + g.validatedBy + '</span>' : 
+                        '<button class="btn btn-small btn-success" onclick="validateSale(' + idx + ', \'groupe\')">Valider</button>'}
+                    </td>
+                </tr>`;
+            }).join('');
+
+            // Mobile: Groupes cards
+            const grpCards = document.getElementById('grpMobileCards');
+            if (groupes.length === 0) {
+                grpCards.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;font-size:0.9rem;">Aucun groupe</p>';
+            } else {
+                grpCards.innerHTML = groupes.map((g, idx) => {
+                    const isVal = g.validated;
+                    const statusBadge = `<span class="badge ${isVal ? 'badge-validated' : 'badge-pending'}">${isVal ? 'Validé' : 'En attente'}</span>`;
+                    const actionBtn = isVal 
+                        ? `<span style="color:var(--success);font-weight:600;">✓ ${g.validatedBy}</span>`
+                        : `<button class="btn btn-success" style="min-height:48px;padding:12px 20px;" onclick="validateSale(${idx}, 'groupe')">✓ Valider</button>`;
+                    return `<div class="m-card">
+                        <div class="m-card-header">
+                            <div><span class="badge badge-groupe" style="margin-bottom:3px;display:inline-block;">Groupe</span>
+                            <div class="m-card-title">${g.room}</div></div>
+                            <div class="m-card-total">${g.total} DH</div>
+                        </div>
+                        <div class="m-card-body">
+                            <div class="m-field"><span class="m-field-label">Point de vente</span><span class="m-field-value">${g.point}</span></div>
+                            <div class="m-field"><span class="m-field-label">Repas</span><span class="m-field-value">${g.meal}</span></div>
+                            <div class="m-field"><span class="m-field-label">Personnes</span><span class="m-field-value"><strong>${g.people}</strong></span></div>
+                            <div class="m-field"><span class="m-field-label">Cat. Food</span><span class="m-field-value">${g.foodCat || '-'}</span></div>
+                            <div class="m-field"><span class="m-field-label">Prix/pers</span><span class="m-field-value">${g.mealPrice} DH</span></div>
+                            <div class="m-field"><span class="m-field-label">Boisson</span><span class="m-field-value">${g.beveragePackage || '-'}</span></div>
+                            ${g.beveragePrice ? `<div class="m-field"><span class="m-field-label">Prix Boisson/pers</span><span class="m-field-value">${g.beveragePrice} DH</span></div>` : ''}
+                            ${g.guide ? `<div class="m-field" style="grid-column:1/-1"><span class="m-field-label">Guide</span><span class="m-field-value">${g.guide}</span></div>` : ''}
+                            ${g.gratuit ? `<div class="m-field"><span class="m-field-label">Gratuit</span><span class="m-field-value"><span class="badge badge-gratuit">Oui</span></span></div>` : ''}
+                        </div>
+                        <div class="m-card-footer">${statusBadge}${actionBtn}</div>
+                    </div>`;
+                }).join('');
+            }
+        }
+        
+        function validateSale(index, type) {
+            const dateFilter = document.getElementById('filterDate').value;
+            const allSales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            const sales = dateFilter ? allSales.filter(s => s.date === dateFilter) : allSales;
+            const filtered = sales.filter(s => s.type === type);
+            
+            if (filtered[index]) {
+                filtered[index].validated = true;
+                filtered[index].validatedBy = currentUser;
+                filtered[index].validatedAt = new Date().toLocaleString();
+                
+                const targetIndex = allSales.findIndex(s => 
+                    s.date === filtered[index].date && 
+                    s.room === filtered[index].room && 
+                    s.point === filtered[index].point &&
+                    s.type === type
+                );
+                
+                if (targetIndex !== -1) {
+                    allSales[targetIndex] = filtered[index];
+                    localStorage.setItem('widiane_sales', JSON.stringify(allSales));
+                    
+                    const feedback = JSON.parse(localStorage.getItem('widiane_feedback') || '[]');
+                    feedback.push({
+                        type: type,
+                        room: filtered[index].room,
+                        point: filtered[index].point,
+                        meal: filtered[index].meal,
+                        total: filtered[index].total,
+                        validatedBy: currentUser,
+                        validatedAt: new Date().toLocaleString()
+                    });
+                    localStorage.setItem('widiane_feedback', JSON.stringify(feedback));
+                    
+                    loadDashboard();
+                }
+            }
+        }
+        
+        // Historique
+        function loadHistorique() {
+            const dateFilter = document.getElementById('histDate').value;
+            const typeFilter = document.getElementById('histType').value;
+            let sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            
+            if (dateFilter) {
+                sales = sales.filter(s => s.date === dateFilter);
+            }
+            if (typeFilter) {
+                sales = sales.filter(s => s.type === typeFilter);
+            }
+            
+            const tbody = document.querySelector('#histTable tbody');
+            tbody.innerHTML = sales.map((s, idx) => {
+                const extra = s.type === 'individuel' ? (s.comment || '-') : (s.guide || '-');
+                return `
+                <tr>
+                    <td>${s.date}</td>
+                    <td><span class="badge ${s.type === 'individuel' ? 'badge-indiv' : 'badge-groupe'}">${s.type === 'individuel' ? 'Indiv' : 'Groupe'}</span></td>
+                    <td>${s.room}</td>
+                    <td>${s.point}</td>
+                    <td>${s.meal}</td>
+                    <td><span class="badge ${s.gratuit ? 'badge-gratuit' : 'badge-pay'}">${s.gratuit ? 'Oui' : 'Non'}</span></td>
+                    <td>${extra}</td>
+                    <td>${s.foodCat || '-'}</td>
+                    <td>${s.beveragePackage || '-'}</td>
+                    <td>${s.mealPrice}</td>
+                    <td>${s.beveragePrice || 0}</td>
+                    <td>${s.people}</td>
+                    <td><strong>${s.total}</strong></td>
+                    <td>
+                        <button class="btn btn-small" onclick="editRecord(${idx})">Modifier</button>
+                        <button class="btn btn-small" style="background: var(--danger); color: white; border-color: var(--danger);" onclick="deleteRecord(${idx})">Supprimer</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+        
+        function editRecord(index) {
+            const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+            const s = sales[index];
+            
+            if (s.type === 'individuel') {
+                showSection('saisie');
+                showSaisieType('individuel');
+                document.getElementById('indDate').value = s.date;
+                document.getElementById('indRoom').value = s.room;
+                document.getElementById('indPoint').value = s.point;
+                document.getElementById('indMeal').value = s.meal;
+                document.getElementById('indFoodCat').value = s.foodCat;
+                document.getElementById('indPrice').value = s.mealPrice;
+                document.getElementById('indBeveragePackage').value = s.beveragePackage || '';
+                document.getElementById('indBeveragePrice').value = s.beveragePrice || 0;
+                document.getElementById('indPeople').value = s.people;
+                document.getElementById('indGratuit').checked = s.gratuit;
+                document.getElementById('indComment').value = s.comment || '';
+                calcIndTotal();
+                window.editIndex = index;
+            } else {
+                showSection('saisie');
+                showSaisieType('groupe');
+                document.getElementById('grpDate').value = s.date;
+                document.getElementById('grpName').value = s.room;
+                document.getElementById('grpPoint').value = s.point;
+                document.getElementById('grpMeal').value = s.meal;
+                document.getElementById('grpFoodCat').value = s.foodCat;
+                document.getElementById('grpPrice').value = s.mealPrice;
+                document.getElementById('grpBeveragePackage').value = s.beveragePackage || '';
+                document.getElementById('grpBeveragePrice').value = s.beveragePrice || 0;
+                document.getElementById('grpPeople').value = s.people;
+                document.getElementById('grpGratuit').checked = s.gratuit;
+                document.getElementById('grpGuide').value = s.guide || '';
+                calcGrpTotal();
+                window.editIndex = index;
+            }
+            alert('Modifiez les informations puis cliquez Enregistrer');
+        }
+        
+        function deleteRecord(index) {
+            if (confirm('Voulez-vous vraiment supprimer cet enregistrement?')) {
+                const sales = JSON.parse(localStorage.getItem('widiane_sales') || '[]');
+                sales.splice(index, 1);
+                localStorage.setItem('widiane_sales', JSON.stringify(sales));
+                loadHistorique();
+                loadDashboard();
+                alert('Enregistrement supprimé!');
+            }
+        }
+        
+        // Feedback
+        function loadFeedback() {
+            const feedback = JSON.parse(localStorage.getItem('widiane_feedback') || '[]');
+            const fbList = document.getElementById('feedbackList');
+            
+            if (feedback.length === 0) {
+                fbList.innerHTML = '<p style="color: var(--text-soft); text-align: center; padding: 30px; font-size: 0.9rem; letter-spacing: 0.05em;">Aucune validation</p>';
+                return;
+            }
+            
+            fbList.innerHTML = feedback.slice(-15).reverse().map(fb => `
+                <div class="feedback-item">
+                    <div>
+                        <span class="badge ${fb.type === 'individuel' ? 'badge-indiv' : 'badge-groupe'}">${fb.type === 'individuel' ? 'Individuel' : 'Groupe'}</span>
+                        <span style="margin-left: 10px;">${fb.room}</span>
+                        <span style="margin-left: 10px; color: var(--text-soft);">${fb.point}</span>
+                        <span style="margin-left: 10px;">${fb.meal}</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--gold);">${fb.total} DH</span>
+                        <br><span class="badge badge-validated" style="margin-top: 4px; display: inline-block;">Validé par ${fb.validatedBy}</span>
+                        <br><small style="color: var(--text-soft); font-size: 0.72rem;">${fb.validatedAt}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        loadGroupes();
+    </script>
+</body>
+</html>
